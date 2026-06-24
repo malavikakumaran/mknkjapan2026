@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Japan Itinerary — June–July 2026</title>
+<style>
+  /* ─── EDIT COLORS HERE ─────────────────────────────────── */
+  :root {
+    --navy:    #1A2B4A;
+    --red:     #C0392B;
+    --gold:    #D4A017;
+    --blue:    #2E75B6;
+    --lblue:   #EBF3FA;
+    --bg:      #F7F9FC;
+    --white:   #ffffff;
+    --text:    #2C2C2C;
+    --muted:   #777777;
+    --border:  #D8E2EF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); }
+
+  /* ── Layout ── */
+  .page { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* ── Hero ── */
+  .hero { background: var(--navy); border-radius: 16px; padding: 48px 40px 36px; margin-bottom: 40px; position: relative; overflow: hidden; }
+  .hero::after { content: '🗾'; font-size: 160px; position: absolute; right: -10px; top: -20px; opacity: .08; line-height: 1; }
+  .hero h1 { color: var(--white); font-size: 2.8rem; font-weight: 800; letter-spacing: -1px; }
+  .hero .sub { color: rgba(255,255,255,.65); font-size: 1.05rem; margin-top: 8px; }
+  .hero .pills { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+  .pill { background: rgba(255,255,255,.12); color: var(--white); border-radius: 20px; padding: 4px 14px; font-size: .82rem; }
+
+  /* ── Quick Ref ── */
+  .section-label { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin-bottom: 14px; }
+  .qref { background: var(--white); border-radius: 12px; border: 1px solid var(--border); overflow: hidden; margin-bottom: 40px; }
+  .qref-row { display: grid; grid-template-columns: 160px 1fr; border-bottom: 1px solid var(--border); }
+  .qref-row:last-child { border-bottom: none; }
+  .qref-key { background: var(--lblue); padding: 12px 16px; font-size: .82rem; font-weight: 700; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+  .qref-val { padding: 12px 16px; font-size: .88rem; line-height: 1.5; }
+  .conf { font-size: .78rem; color: var(--muted); margin-top: 2px; }
+
+  /* ── Days ── */
+  .days { display: flex; flex-direction: column; gap: 24px; }
+  .day { background: var(--white); border-radius: 12px; border: 1px solid var(--border); overflow: hidden; }
+  .day-header { background: var(--navy); padding: 16px 20px; display: flex; align-items: baseline; gap: 12px; cursor: pointer; user-select: none; }
+  .day-header:hover { background: #223660; }
+  .day-date { color: var(--gold); font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+  .day-title { color: var(--white); font-size: 1.1rem; font-weight: 700; flex: 1; }
+  .day-loc { color: rgba(255,255,255,.5); font-size: .8rem; margin-left: auto; white-space: nowrap; }
+  .day-body { padding: 0; }
+  .day-section { display: grid; grid-template-columns: 140px 1fr; border-bottom: 1px solid var(--border); }
+  .day-section:last-child { border-bottom: none; }
+  .day-key { background: var(--lblue); padding: 12px 14px; font-size: .78rem; font-weight: 700; color: var(--navy); display: flex; align-items: flex-start; gap: 6px; padding-top: 14px; }
+  .day-val { padding: 12px 16px; font-size: .88rem; line-height: 1.6; }
+  .day-val ul { padding-left: 18px; }
+  .day-val li { margin-bottom: 4px; }
+  .day-val a, .rec-card a { color: var(--blue); text-decoration: none; border-bottom: 1px solid rgba(46,117,182,.3); }
+  .day-val a:hover, .rec-card a:hover { border-bottom-color: var(--blue); }
+  .tag { display: inline-block; background: var(--red); color: #fff; border-radius: 4px; font-size: .68rem; font-weight: 700; padding: 1px 6px; margin-right: 4px; vertical-align: middle; letter-spacing: .04em; }
+  .tag.green { background: #27AE60; }
+  .tag.blue { background: var(--blue); }
+  .tag.gold { background: var(--gold); color: var(--navy); }
+  .chevron { color: rgba(255,255,255,.4); font-size: .8rem; margin-left: 8px; transition: transform .2s; }
+  .day.collapsed .day-body { display: none; }
+  .day.collapsed .chevron { transform: rotate(-90deg); }
+  .toggle-all { background: none; border: 1px solid var(--border); border-radius: 8px; padding: 6px 16px; font-size: .8rem; color: var(--muted); cursor: pointer; margin-bottom: 16px; }
+  .toggle-all:hover { background: var(--white); }
+
+  /* ── Recommendations ── */
+  .rec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 40px; }
+  .rec-card { background: var(--white); border-radius: 12px; border: 1px solid var(--border); padding: 18px 20px; }
+  .rec-city { font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; }
+  .rec-name { font-weight: 700; font-size: .95rem; margin-bottom: 4px; }
+  .rec-desc { font-size: .83rem; color: var(--muted); line-height: 1.5; }
+  .rec-star { color: var(--gold); margin-right: 2px; }
+
+  /* ── Transport ── */
+  .transport-table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 40px; font-size: .85rem; }
+  .transport-table th { background: var(--navy); color: var(--white); padding: 10px 14px; text-align: left; font-size: .75rem; font-weight: 700; letter-spacing: .05em; }
+  .transport-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .transport-table tr:last-child td { border-bottom: none; }
+  .transport-table tr:nth-child(even) td { background: var(--lblue); }
+
+  /* ── Print ── */
+  @media print {
+    .hero::after { display: none; }
+    .toggle-all { display: none; }
+    .day.collapsed .day-body { display: block !important; }
+    .chevron { display: none; }
+  }
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.9rem; }
+    .qref-row, .day-section { grid-template-columns: 1fr; }
+    .qref-key, .day-key { border-bottom: 1px solid var(--border); }
+    .transport-table { font-size: .75rem; }
+  }
+</style>
+</head>
+<body>
+<div class="page" id="app"></div>
+
+<script>
+const TRIP = {
+  title: "Japan Itinerary",
+  dates: "June 27 – July 6, 2026",
+  travelers: "2 Adults",
+  cities: ["Tokyo", "Hakone", "Kyoto"],
+  logistics: [
+    { label: "✈️  Outbound", value: "Sat Jun 27 · ORD → HND · departs 12:15pm", note: "United · B2BKE9" },
+    { label: "✈️  Return",   value: "Mon Jul 6 · HND → ORD · departs 5:15pm",   note: "United · B2BKE9" },
+    { label: "🏨  Tokyo",    value: "Keio Plaza Hotel Tokyo · 2-2-1 Nishi-Shinjuku, Shinjuku · check-in 3pm", note: "Conf: 73457686812857" },
+    { label: "🏯  Hakone",   value: "Yoshiike Ryokan · 597 Yumoto, Hakone · check-in 2pm", note: "Conf: T1235A701F134 / T3FAEF7D8AB2F" },
+    { label: "🏨  Kyoto",    value: "Hotel Gion Ichirin · 570-89 Gionmachi Minamigawa · check-in 3pm", note: "Conf: 73457692645223" },
+  ],
+  days: [
+    { date: "Sat, Jun 27", title: "Travel Day — Chicago → Tokyo", location: "Chicago ORD", sections: [
+      { key: "Depart", icon: "✈️", value: "ORD 12:15pm · United B2BKE9 · ~14 hr flight" },
+      { key: "Tips", icon: "💡", value: ["Download offline Google Maps for Tokyo, Hakone, and Kyoto before you board","Japan time is 14 hrs ahead of Chicago — adjust your watch on boarding","Pick up a Suica card at Haneda Airport on arrival for seamless transit"] },
+    ]},
+    { date: "Sun, Jun 28", title: "Arrive Tokyo", location: "Tokyo · Shinjuku", sections: [
+      { key: "Arrive", icon: "🛬", value: "Haneda Airport (HND) → Keio Plaza Hotel Shinjuku · check-in 3pm" },
+      { key: "Airport → Hotel", icon: "🚉", value: "Keikyu Airport Line (Rapid Ltd Express) Haneda T1/2/3 → Shinagawa (~16 min, ¥410) · then JR to Shinjuku" },
+      { key: "Evening", icon: "🌆", value: ["Rest up — 14 hr flight! Or stroll Shinjuku's neon streets","Omoide Yokocho (Memory Lane) — tiny yakitori alley steps from the hotel, open late","Kabukicho entertainment district for a taste of Tokyo nightlife"] },
+    ]},
+    { date: "Mon, Jun 29", title: "Tokyo — Day 1", location: "Tokyo · Shinjuku", sections: [
+      { key: "Hotel", icon: "🏨", value: "Keio Plaza Hotel Tokyo · Shinjuku" },
+      { key: "Must-do", icon: "⭐", value: ["[FRIEND REC] <a href='https://maps.app.goo.gl/8A3ZT8PR5296c8Tn7' target='_blank'>Art museum</a> — described as 'sooo calm and nice garden.' Highly recommended.","[FRIEND REC] <a href='https://maps.app.goo.gl/nxmvFMs8GWHEJPEi6' target='_blank'>Tempura spot</a> — 'realllyyyy great.' A favourite of a friend who went.","More Tokyo picks: <a href='https://maps.app.goo.gl/aR1YvKdL5NL6onnN9' target='_blank'>Corey Riddell's list</a> · <a href='https://maps.app.goo.gl/GSNfsF9EG2fbzkJ16' target='_blank'>Isabelle's list</a>"] },
+      { key: "Ideas", icon: "🗺️", value: ["Shibuya Crossing + Harajuku (Takeshita St, Meiji Shrine)","Akihabara for electronics + gaming culture","Tsukiji Outer Market for breakfast sushi","TeamLab Planets or Borderless for immersive digital art"] },
+    ]},
+    { date: "Tue, Jun 30", title: "Tokyo — Day 2", location: "Tokyo · Shinjuku", sections: [
+      { key: "Hotel", icon: "🏨", value: "Keio Plaza Hotel Tokyo · check-out Jul 1 morning" },
+      { key: "Ideas", icon: "🗺️", value: ["Asakusa and Senso-ji temple — old Tokyo vibes","Tokyo Skytree or Tokyo Tower for views over the city","Shimokitazawa for vintage shops and cafés","Day trip to Kamakura (giant Buddha) — ~1 hr by train"] },
+    ]},
+    { date: "Wed, Jul 1", title: "Tokyo → Hakone", location: "Tokyo → Hakone", sections: [
+      { key: "Morning", icon: "🌅", value: "Last look at Tokyo — grab breakfast near the hotel before heading to Shinjuku Station" },
+      { key: "Train", icon: "🚄", value: "HAKONE 25 (EXE6) · departs Shinjuku 12:20pm · Conf: 349597e2-7a80-4f08-8793-5693fb6c0713" },
+      { key: "Check-in", icon: "🏯", value: "Yoshiike Ryokan · 597 Yumoto, Hakone · check-in 2pm · traditional onsen inn" },
+      { key: "Evening", icon: "♨️", value: ["Settle in and put on your yukata (the inn will provide one)","Soak in the onsen — both indoor and outdoor baths","Traditional kaiseki dinner — typically included with the ryokan stay"] },
+    ]},
+    { date: "Thu, Jul 2", title: "Hakone", location: "Hakone", sections: [
+      { key: "Hotel", icon: "🏯", value: "Yoshiike Ryokan · full day" },
+      { key: "Explore", icon: "🗻", value: ["Early morning: best chance for clear Mt. Fuji views — clouds roll in by mid-morning","Hakone Open Air Museum — outdoor sculpture park, all-day ticket","Hakone Ropeway — panoramic views over Owakudani volcanic valley and Lake Ashi","Lake Ashi pirate ship cruise (optional, 30 min, very scenic)","Hakone Shrine by the lake — red torii gate rising from the water"] },
+      { key: "Evening", icon: "♨️", value: "Return to ryokan for onsen and dinner — enjoy the slow pace of ryokan life" },
+    ]},
+    { date: "Fri, Jul 3", title: "Hakone → Kyoto", location: "Hakone → Kyoto", sections: [
+      { key: "Morning", icon: "🌅", value: "Final onsen soak and ryokan breakfast before checking out" },
+      { key: "Transfer", icon: "🚃", value: "Hakone Tozan Railway: Hakone-Yumoto → Odawara · ~15 min · ~¥320" },
+      { key: "Train", icon: "🚄", value: "HIKARI 641 · departs Odawara Platform 13 at 12:07pm · Conf: WKM441578" },
+      { key: "Check-in", icon: "🏨", value: "Hotel Gion Ichirin · 570-89 Gionmachi Minamigawa, Kyoto · check-in 3pm · right in the Gion district" },
+      { key: "Evening", icon: "🏮", value: ["Walk Gion's lantern-lit streets at dusk — prime time for geisha spotting on Hanamikoji St","[FRIEND REC] <a href='https://maps.app.goo.gl/PMKPHnwc8Z8jXeZT9' target='_blank'>Izakaya</a> — friends stumbled upon this spot and loved the agedashi tofu"] },
+    ]},
+    { date: "Sat, Jul 4", title: "Kyoto — Day 1", location: "Kyoto · Gion", sections: [
+      { key: "Hotel", icon: "🏨", value: "Hotel Gion Ichirin · full day" },
+      { key: "Morning", icon: "🌸", value: ["[FRIEND REC] Rent bikes and cycle everywhere — 'really funnn' per a friend who did exactly this","Fushimi Inari Shrine — go early (7–8am) for the iconic torii tunnel before crowds arrive"] },
+      { key: "Afternoon", icon: "🚲", value: ["Philosopher's Path (Tetsugaku no Michi) — cherry-tree-lined canal walk","Nanzen-ji temple and its giant brick aqueduct","Higashiyama district — old merchant streets, great for souvenirs"] },
+      { key: "Evening", icon: "🍺", value: "[FRIEND REC] Hike Mount Daimonji — bring a cold beer in your pocket and watch the sunset over Kyoto from the top. A truly unmissable experience." },
+      { key: "Nightcap", icon: "🍸", value: "[FRIEND REC] <a href='https://www.google.com/maps/place/kazubar/@35.0058557,135.7672561,17z' target='_blank'>Kazubar</a> — candlelit bar with excellent cocktails in the Gion area" },
+    ]},
+    { date: "Sun, Jul 5", title: "Kyoto — Day 2", location: "Kyoto · Gion", sections: [
+      { key: "Hotel", icon: "🏨", value: "Hotel Gion Ichirin · check-out Jul 6 morning" },
+      { key: "Morning", icon: "🎋", value: ["Arashiyama Bamboo Grove — go early for the crowd-free experience","Tenryu-ji temple garden right next door (UNESCO World Heritage)","Monkey Park Iwatayama for views over the city (optional)"] },
+      { key: "Afternoon", icon: "🏯", value: ["Kinkaku-ji (Golden Pavilion) — iconic gold-leaf temple on the lake","Ryoan-ji rock garden — Zen and serene","Nishiki Market (Kyoto's Kitchen) — covered food arcade, great for snacks and gifts"] },
+      { key: "Dinner", icon: "🍱", value: "Last night in Japan — treat yourselves to a proper kaiseki or omakase dinner in Gion" },
+      { key: "Nightcap", icon: "🍸", value: "<a href='https://www.google.com/maps/place/kazubar/@35.0058557,135.7672561,17z' target='_blank'>Kazubar</a> again if you loved it, or explore the Pontocho alley bar scene" },
+    ]},
+    { date: "Mon, Jul 6", title: "Kyoto → Haneda → Home", location: "Kyoto → Chicago", sections: [
+      { key: "Morning", icon: "🌅", value: "Final breakfast — leave hotel by 10:30am to make the train comfortably" },
+      { key: "Train", icon: "🚄", value: "NOZOMI 90 · departs Kyoto Platform 12 at 11:45am · Conf: KWZ119019 · arrives Shinagawa ~2:15pm" },
+      { key: "→ Airport", icon: "🚉", value: "Keikyu Airport Line (Rapid Ltd Express) Shinagawa → Haneda T1/2/3 · ~16 min · ¥410" },
+      { key: "Depart", icon: "✈️", value: "HND 5:15pm · United B2BKE9 · Chicago ORD" },
+      { key: "At HND", icon: "💡", value: "Haneda has excellent duty-free and a famous ramen street in Terminal 3 — arrive with time to spare!" },
+    ]},
+  ],
+  recommendations: [
+    { city: "Tokyo", name: "Art Museum", url: "https://maps.app.goo.gl/8A3ZT8PR5296c8Tn7", desc: "Calm, beautiful garden — a friend's absolute favourite.", stars: 5 },
+    { city: "Tokyo", name: "Tempura Spot", url: "https://maps.app.goo.gl/nxmvFMs8GWHEJPEi6", desc: "\"Realllyyyy great\" per a friend. Highly rated.", stars: 5 },
+    { city: "Tokyo", name: "Corey's Tokyo List", url: "https://maps.app.goo.gl/aR1YvKdL5NL6onnN9", desc: "Full curated map from Corey Riddell.", stars: 0 },
+    { city: "Tokyo", name: "Isabelle's Tokyo List", url: "https://maps.app.goo.gl/GSNfsF9EG2fbzkJ16", desc: "Walt Tokyo list from Isabelle.", stars: 0 },
+    { city: "Kyoto", name: "Mount Daimonji Hike", url: "", desc: "Bring a beer, hike up, watch the sun set over the city. Unforgettable.", stars: 5 },
+    { city: "Kyoto", name: "Bike the City", url: "", desc: "Rent bikes and cycle everywhere — 'really funnn' and the best way to explore.", stars: 5 },
+    { city: "Kyoto", name: "Izakaya (Gion area)", url: "https://maps.app.goo.gl/PMKPHnwc8Z8jXeZT9", desc: "Friends stumbled upon this spot and loved the agedashi tofu.", stars: 5 },
+    { city: "Kyoto", name: "Kazubar", url: "https://www.google.com/maps/place/kazubar/@35.0058557,135.7672561,17z", desc: "Candlelit bar with great cocktails in Gion. Perfect nightcap spot.", stars: 4 },
+    { city: "General", name: "Abbey's Japan Map", url: "https://maps.app.goo.gl/6kLbytZ3qpfpgc7AA", desc: "Full curated Google Maps list from Abbey.", stars: 0 },
+  ],
+  transport: [
+    { date: "Sat Jun 27", service: "United B2BKE9",    route: "ORD → HND",         time: "12:15pm", platform: "—",             conf: "B2BKE9" },
+    { date: "Wed Jul 1",  service: "HAKONE 25 (EXE6)", route: "Shinjuku → Hakone", time: "12:20pm", platform: "—",             conf: "349597e2..." },
+    { date: "Fri Jul 3",  service: "HIKARI 641",       route: "Odawara → Kyoto",   time: "12:07pm", platform: "Odawara Pl 13", conf: "WKM441578" },
+    { date: "Mon Jul 6",  service: "NOZOMI 90",        route: "Kyoto → Shinagawa", time: "11:45am", platform: "Kyoto Pl 12",   conf: "KWZ119019" },
+    { date: "Mon Jul 6",  service: "United B2BKE9",    route: "HND → ORD",         time: "5:15pm",  platform: "—",             conf: "B2BKE9" },
+  ],
+};
+
+function tagify(text) {
+  return text.replace(/\[FRIEND REC\]/g,'<span class="tag gold">★ FRIEND REC</span>').replace(/\[TRAIN\]/g,'<span class="tag blue">TRAIN</span>').replace(/\[TIP\]/g,'<span class="tag green">TIP</span>');
+}
+function renderValue(val) {
+  if (Array.isArray(val)) return '<ul>'+val.map(v=>`<li>${tagify(v)}</li>`).join('')+'</ul>';
+  return tagify(val);
+}
+function stars(n) { return n ? '<span class="rec-star">'+'★'.repeat(n)+'</span>' : ''; }
+function render() {
+  const app = document.getElementById('app');
+  const cityColors = { Tokyo:'#2E75B6', Hakone:'#27AE60', Kyoto:'#8E44AD', General:'#777' };
+  app.innerHTML = `
+    <div class="hero"><h1>🇯🇵 ${TRIP.title}</h1><div class="sub">${TRIP.dates} &nbsp;·&nbsp; ${TRIP.travelers}</div><div class="pills">${TRIP.cities.map(c=>`<span class="pill">${c}</span>`).join('')}<span class="pill">${TRIP.days.length} days</span></div></div>
+    <div class="section-label">Quick Reference</div>
+    <div class="qref">${TRIP.logistics.map(l=>`<div class="qref-row"><div class="qref-key">${l.label}</div><div class="qref-val">${l.value}${l.note?`<div class="conf">${l.note}</div>`:''}</div></div>`).join('')}</div>
+    <div class="section-label">Day-by-Day</div>
+    <button class="toggle-all" onclick="toggleAll()">Collapse all days</button>
+    <div class="days" id="days">${TRIP.days.map((day,i)=>`<div class="day" id="day${i}"><div class="day-header" onclick="toggleDay(${i})"><span class="day-date">${day.date}</span><span class="day-title">${day.title}</span><span class="day-loc">${day.location}</span><span class="chevron">▾</span></div><div class="day-body">${day.sections.map(s=>`<div class="day-section"><div class="day-key">${s.icon?s.icon+' ':''}${s.key}</div><div class="day-val">${renderValue(s.value)}</div></div>`).join('')}</div></div>`).join('')}</div>
+    <br><div class="section-label">Recommendations from Friends</div>
+    <div class="rec-grid">${TRIP.recommendations.map(r=>`<div class="rec-card"><div class="rec-city" style="color:${cityColors[r.city]||'#777'}">${r.city}</div><div class="rec-name">${stars(r.stars)}${r.url?`<a href="${r.url}" target="_blank">${r.name}</a>`:r.name}</div><div class="rec-desc">${r.desc}</div></div>`).join('')}</div>
+    <div class="section-label">Transport Summary</div>
+    <table class="transport-table"><thead><tr><th>Date</th><th>Service</th><th>Route</th><th>Time</th><th>Platform</th><th>Confirmation</th></tr></thead><tbody>${TRIP.transport.map(t=>`<tr><td>${t.date}</td><td>${t.service}</td><td>${t.route}</td><td>${t.time}</td><td>${t.platform}</td><td><code>${t.conf}</code></td></tr>`).join('')}</tbody></table>`;
+}
+function toggleDay(i) { document.getElementById('day'+i).classList.toggle('collapsed'); }
+let allCollapsed=false;
+function toggleAll() { const days=document.querySelectorAll('.day'); allCollapsed=!allCollapsed; days.forEach(d=>d.classList.toggle('collapsed',allCollapsed)); document.querySelector('.toggle-all').textContent=allCollapsed?'Expand all days':'Collapse all days'; }
+render();
+</script>
+</body>
+</html>
